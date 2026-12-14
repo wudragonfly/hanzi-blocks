@@ -73,6 +73,16 @@ function show(index) {
   $('next').disabled = page>=sheets.length-1
 }
 
+function poemHeading(menu) {
+  const [title, author] = menu.selectedOptions[0].text.split(/\s*·\s*/)
+  const length = menu.value.length / 4
+  const marks = ['，', title === '相思' ? '？' : '。', '，', '。']
+  if (['春晓','秋浦歌（其十五）','泊船瓜洲','回乡偶书（其一）','凉州词（其一）'].includes(title)) marks[3] = '？'
+  if (['咏柳','清明'].includes(title)) marks[2] = '？'
+  const verse = marks.map((mark,i)=>menu.value.slice(i*length,(i+1)*length)+mark).join('')
+  return `<div class="credit"><strong>《${title}》</strong> ${author}</div><div class="verse">${verse}</div>`
+}
+
 async function render() {
   const version = ++revision
   const chars = words.value.match(/[\p{Unified_Ideograph}〇]/gu) || []
@@ -110,14 +120,17 @@ async function render() {
   $('pages').classList.toggle('compact',compact)
   $('pages').style.setProperty('--size',size+'cqw')
   const poem = poemMenus.find(menu => menu.value)
-  const [title, author] = poem ? poem.selectedOptions[0].text.split(/\s*·\s*/) : []
-  const credit = title ? `<div class="credit"><span>《${title}》</span>${author}</div>` : ''
-  $('pages').innerHTML = Array.from({length:total},(_,i)=>`<article>
-    <div class="heading"><strong>汉字练习</strong>姓名 _________　 日期 _________${credit}</div>
-    <div class="${paired ? 'pairs' : 'single'}">
-      ${chars.slice(i*perPage,(i+1)*perPage).map(c=>row(c,repetitions,guides,traces)).join('')}
-    </div>
-    <footer>—　${i+1} / ${total}　—</footer></article>`).join('') || '<article><div class="heading">请输入汉字以生成字帖</div></article>'
+  const poemHeader = poem ? poemHeading(poem) : ''
+  $('pages').innerHTML = Array.from({length:total},(_,i)=>{
+    const pageChars = chars.slice(i*perPage,(i+1)*perPage)
+    const heading = poemHeader || `<strong class="page-words">${pageChars.join('')}</strong>`
+    return `<article>
+      <div class="heading">${heading}<span class="fields">姓名 _________　 日期 _________</span></div>
+      <div class="${paired ? 'pairs' : 'single'}">
+        ${pageChars.map(c=>row(c,repetitions,guides,traces)).join('')}
+      </div>
+      <footer>—　${i+1} / ${total}　—</footer></article>`
+  }).join('') || '<article><div class="heading">请输入汉字以生成字帖</div></article>'
   show(page)
   $('print').disabled = !chars.length
 }

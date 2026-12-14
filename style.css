@@ -40,10 +40,11 @@ nav{margin-left:auto;gap:12px}
 nav button{width:30px;height:30px;font:22px Arial}
 #pages{container-type:inline-size}
 article{position:relative;aspect-ratio:8.5/11;padding:0 6.5%;border-radius:5px;box-shadow:0 6px 24px #183e3010}
-.heading{height:18cqw;gap:3cqw;font:1.7cqw system-ui;color:#586761;position:relative}
-strong{font:bold 4cqw "Songti SC",serif;letter-spacing:.4cqw;color:#253e38}
-.credit{margin-left:auto;text-align:right;line-height:1.6;white-space:nowrap}
-.credit span{display:block;font:600 2.35cqw/1.55 "Songti SC",serif;color:#253e38}
+.heading{height:18cqw;display:grid;grid-template-columns:1fr auto;align-content:center;row-gap:1cqw;font:1.8cqw system-ui;color:#586761}
+.fields{grid-column:2;grid-row:1}
+.heading strong,.verse{font:600 2.7cqw/1.3 "Songti SC",serif;color:#253e38}
+.heading .page-words{font-size:3.1cqw;letter-spacing:.35cqw;text-wrap:balance}
+.verse{grid-column:1/-1;font-weight:500;white-space:nowrap}
 .row{justify-content:center;margin-bottom:1.65cqw}
 .row svg{width:var(--size);height:auto;stroke:none;overflow:visible}
 .row svg+svg{margin-left:-.09cqw}
@@ -64,8 +65,7 @@ article:last-child{break-after:auto}
 .pairs{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2.6cqw}
 .pairs .row svg:first-child{margin-right:.9cqw}
 aside select{display:block;width:100%;margin:10px 0 20px;padding:10px;border:1px solid #cdd9d4;border-radius:8px;background:white;color:var(--green);font:inherit;cursor:pointer}
-.compact .heading{height:12cqw;padding-top:1.5cqw;justify-content:space-between}
-.compact .credit{margin-left:0}
+.compact .heading{height:12cqw;padding-top:1.7cqw;row-gap:.5cqw}
 .compact .row{margin-bottom:.65cqw}
 .compact article{padding-inline:4.8%}
 .compact footer{width:90.4%}
